@@ -1,0 +1,34 @@
+    :root { --bg:#0b1020; --card:rgba(255,255,255,.05); --border:rgba(255,255,255,.12); --text:#eef1ff; --muted:#98a2c3; --ok:#34d399; --bad:#fb7185; --a:#60a5fa; --b:#a78bfa; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",system-ui,sans-serif; background:radial-gradient(800px 500px at 20% 0%,rgba(96,165,250,.3),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(167,139,250,.3),transparent 60%),var(--bg); color:var(--text); min-height:100vh; display:grid; place-items:center; padding:24px 16px; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    @keyframes shake { 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+    @keyframes grow { from{width:0} }
+    @keyframes check { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+    @keyframes shine { 0%{left:-100%} 100%{left:150%} }
+    .card { width:100%; max-width:440px; background:var(--card); border:1px solid var(--border); border-radius:24px; padding:32px; backdrop-filter:blur(16px); box-shadow:0 30px 60px rgba(0,0,0,.4); animation:fadeUp .6s ease both; }
+    h1 { font-size:1.7rem; background:linear-gradient(90deg,var(--a),var(--b)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .sub { color:var(--muted); margin:6px 0 24px; font-size:.95rem; }
+    .field { margin-bottom:16px; }
+    label { display:block; font-size:.85rem; color:var(--muted); margin-bottom:6px; }
+    input { width:100%; padding:13px 15px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.04); color:var(--text); font:inherit; outline:none; transition:.25s; }
+    input:focus { border-color:var(--a); box-shadow:0 0 0 4px rgba(96,165,250,.2); }
+    .field.bad input { border-color:var(--bad); animation:shake .4s; }
+    .field.good input { border-color:var(--ok); }
+    .msg { font-size:.8rem; margin-top:6px; min-height:1em; color:var(--bad); transition:.3s; opacity:0; transform:translateY(-4px); }
+    .field.bad .msg { opacity:1; transform:none; }
+    .field.good .msg { color:var(--ok); opacity:1; transform:none; }
+    .meter { height:6px; background:rgba(255,255,255,.08); border-radius:999px; margin-top:10px; overflow:hidden; }
+    .meter span { display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--bad),#facc15,var(--ok)); transition:width .4s ease; }
+    .rules { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:12px 0 20px; font-size:.8rem; color:var(--muted); }
+    .rules li { list-style:none; transition:color .3s; }
+    .rules li.ok { color:var(--ok); }
+    .btn { position:relative; overflow:hidden; width:100%; border:none; padding:15px; border-radius:14px; color:#fff; font:inherit; font-weight:600; cursor:pointer; background:linear-gradient(135deg,var(--a),var(--b)); box-shadow:0 14px 30px rgba(96,165,250,.35); transition:transform .2s, box-shadow .2s; }
+    .btn::after { content:""; position:absolute; top:0; left:-100%; width:50%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent); }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 18px 40px rgba(96,165,250,.5); }
+    .btn:hover::after { animation:shine .8s; }
+    .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+    .success { text-align:center; padding:20px 0; display:none; }
+    .success.show { display:block; animation:fadeUp .5s ease both; }
+    .success .tick { width:70px; height:70px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center; font-size:34px; background:rgba(52,211,153,.15); color:var(--ok); animation:check .6s ease; }
+  

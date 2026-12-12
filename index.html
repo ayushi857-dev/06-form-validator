@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Validator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card" id="card">
+    <h1>Create account</h1>
+    <p class="sub">Live validation with animated feedback</p>
+
+    <form id="form" novalidate>
+      <div class="field" id="f-name">
+        <label for="name">Full name</label>
+        <input id="name" type="text" autocomplete="name" />
+        <div class="msg"></div>
+      </div>
+      <div class="field" id="f-email">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" />
+        <div class="msg"></div>
+      </div>
+      <div class="field" id="f-phone">
+        <label for="phone">Phone (10 digits)</label>
+        <input id="phone" type="tel" maxlength="10" inputmode="numeric" />
+        <div class="msg"></div>
+      </div>
+      <div class="field" id="f-password">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="new-password" />
+        <div class="meter"><span id="meter"></span></div>
+        <div class="msg"></div>
+      </div>
+      <ul class="rules" id="rules">
+        <li data-rule="len">• 8+ characters</li>
+        <li data-rule="upper">• Uppercase letter</li>
+        <li data-rule="num">• Number</li>
+        <li data-rule="sym">• Symbol (!@#$...)</li>
+      </ul>
+      <button class="btn" id="submit" type="submit" disabled>Sign up</button>
+    </form>
+
+    <div class="success" id="success">
+      <div class="tick">✓</div>
+      <h2>Welcome aboard!</h2>
+      <p class="sub">Your details look good. Account created.</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
